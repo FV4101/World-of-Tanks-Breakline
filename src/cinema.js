@@ -183,14 +183,22 @@ const cinema=(()=>{
     el.style.setProperty('--gy',(y*100).toFixed(0)+'%')
   },{passive:true})
 
-  // First home screen of the session plays a short letterboxed title sequence.
-  let introDone=(()=>{try{return sessionStorage.getItem('breakline.intro')==='1'}catch{return false}})()
-  new MutationObserver(()=>{
-    const home=app.querySelector('.lobby.home')
-    if(!home||home.dataset.cine) return
-    home.dataset.cine='1'
-    if(!introDone&&!off){
-      introDone=true
+  // Startup dialogs can replace each other and redraw the lobby behind them.
+  // Consume the session intro only when the current lobby is actually visible.
+  const introDone=(()=>{try{return sessionStorage.getItem('breakline.intro')==='1'}catch{return false}})()
+  if(!introDone&&!off){
+    const lobbyRoot=document.getElementById('app')
+    const dialog=document.getElementById('modal')
+    const pending=new MutationObserver(playWhenClear)
+    pending.observe(lobbyRoot,{childList:true})
+    pending.observe(dialog,{attributes:true,attributeFilter:['open']})
+    pending.observe(document.body,{childList:true}) // screenWipe removes its overlay when finished
+    document.addEventListener('visibilitychange',playWhenClear)
+    function playWhenClear(){
+      const home=lobbyRoot.querySelector('.lobby.home')
+      if(!home||dialog.open||document.hidden||document.querySelector('body>.wipe'))return
+      pending.disconnect()
+      document.removeEventListener('visibilitychange',playWhenClear)
       try{sessionStorage.setItem('breakline.intro','1')}catch{}
       home.classList.add('intro')
       const bars=document.createElement('div')
@@ -199,7 +207,7 @@ const cinema=(()=>{
       document.body.append(bars)
       setTimeout(()=>bars.remove(),2300)
     }
-  }).observe(app,{childList:true})
+  }
 
   const at=el=>{if(!el)return null;const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
   return {
