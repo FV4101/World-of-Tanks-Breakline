@@ -7,6 +7,8 @@ BREAKLINE is a personal, non-commercial project created to promote the physical 
 
 [🎮 Play Now](https://magnificent-swan-7ca030.netlify.app/) · [𝕏 Creator — Anon_skywalker](https://x.com/xcqskywalker)
 
+🎁 Redeem `BREAKLINE-TEST` in the main menu to receive **10 booster packs and 1,000 shards** once per save.
+
 ## ⚠️ Important Disclaimer
 
 > [!IMPORTANT]
