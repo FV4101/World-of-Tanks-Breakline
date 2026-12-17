@@ -5,7 +5,7 @@ An unofficial, fan-made digital adaptation of **World of Tanks: The Card Game (W
 
 BREAKLINE is a personal, non-commercial project created to promote the physical World of Tanks trading card game and provide players who own the physical cards with a convenient platform for practicing gameplay, building decks, and exploring strategies.
 
-[🎮 Play Now](https://magnificent-swan-7ca030.netlify.app/) · [𝕏 Creator — Anon_skywalker](https://x.com/xcqskywalker)
+[🎮 Play Now](https://magnificent-swan-7ca030.netlify.app/) · [𝕏 Creator — Anon_skywalker](https://x.com/xcqskywalker) / [FV4101](https://github.com/FV4101)
 
 🎁 Redeem `BREAKLINE-TEST` in the main menu to receive **10 booster packs and 1,000 shards** once per save.
 
@@ -69,7 +69,7 @@ The AI-generated music is included as background audio for this fan project and 
 
 ## Creator
 
-**Anon_skywalker**
+**Anon_skywalker / [FV4101](https://github.com/FV4101)**
 
 [𝕏 Twitter / X](https://x.com/xcqskywalker)
 
