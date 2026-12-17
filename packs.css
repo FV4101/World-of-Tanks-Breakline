@@ -1,0 +1,174 @@
+/* Supply screen and pack opening. */
+.tabs .packBadge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:italic 900 11px var(--display);vertical-align:1px}
+.supply{padding-bottom:4vh}
+.supplyMain{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.1fr);gap:4vw;padding:4vh 6vw 0;align-items:start}
+.packShow{display:flex;flex-direction:column;align-items:center;gap:22px}
+.packStack{position:relative;width:min(300px,26vw);aspect-ratio:640/1138;animation:packFloat 5s ease-in-out infinite}
+.packStack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px #000c;translate:calc(var(--i,0)*-14px) calc(var(--i,0)*-10px);rotate:calc(var(--i,0)*-3deg)}
+.packStack img:first-child{z-index:3}.packStack img:nth-child(2){z-index:2;filter:brightness(.7)}.packStack img:nth-child(3){z-index:1;filter:brightness(.5)}
+.packStack.none img{filter:grayscale(1) brightness(.35)}
+.packCount{position:absolute;z-index:4;right:-14px;top:-14px;padding:6px 14px;background:var(--yellow);color:var(--ink);font:italic 900 22px var(--display);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+@keyframes packFloat{50%{translate:0 -10px;rotate:-1deg}}
+.packShow .launchBtn{width:min(420px,32vw)}
+.packNote{color:var(--muted);font-size:13px;text-align:center}
+.supplySide{display:grid;gap:16px}
+.supplySide>div{padding:16px 18px;background:#0a1426cc;border:1px solid var(--edge)}
+.supplySide h3{font:italic 900 15px var(--display);letter-spacing:.12em;color:var(--yellow);margin-bottom:10px}
+.shardBar{position:relative;height:26px;background:#ffffff12;overflow:hidden}
+.shardBar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#3ba7ff,#9fe3ff)}
+.shardBar b{position:relative;display:grid;place-items:center;height:100%;font:italic 900 14px var(--display)}
+.shards p,.odds p{margin-top:8px;font-size:13px;color:#c3cde0;line-height:1.6}
+.odds .small{font-size:12px;color:var(--muted)}
+.shards button{margin-top:10px;padding:9px 16px;background:#ffffff14;border:1px solid var(--edge);font:italic 800 13px var(--display)}
+.shards button:not(:disabled):hover{background:var(--white);color:var(--ink)}
+.setProg{margin-bottom:10px}.setProg span{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.setProg i{font-style:normal;color:var(--muted)}
+.setProg u{display:block;height:6px;background:#ffffff14}.setProg u i{display:block;height:100%;background:var(--yellow)}
+.rarityProg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px;list-style:none;padding:0}
+.rarityProg li{padding:6px;text-align:center;background:#ffffff0a;font-size:11px;border-top:2px solid #9aa7bd}
+.rarityProg li b{display:block;font:italic 900 14px var(--display);margin-top:2px}
+.rr.Uncommon{border-color:#5fd38a}.rr.Rare{border-color:#3ba7ff}.rr.Legendary{border-color:var(--yellow)}.rr.Premium{border-color:#ff7ad9}
+.lastPull{padding:3vh 6vw 0}.lastPull h3{font:italic 900 15px var(--display);letter-spacing:.12em;margin-bottom:10px}
+.lastPull div{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.lastPull button{position:relative;padding:0;background:none;border-radius:5px}
+.lastPull img{width:100%;border-radius:5px;display:block}
+.lastPull em,.pc em{position:absolute;left:50%;top:-8px;translate:-50% 0;padding:2px 8px;background:var(--red);color:#fff;font:italic 900 10px var(--display);letter-spacing:.08em;white-space:nowrap}
+.lastPull em.sh,.pc em.sh{background:#3ba7ff}
+.lastPull .r3{box-shadow:0 0 0 2px #3ba7ff}.lastPull .r4{box-shadow:0 0 0 2px var(--yellow)}.lastPull .r5{box-shadow:0 0 0 2px #ff7ad9}
+.tile.unowned img{filter:grayscale(1) brightness(.45)}
+.verdict.missing{margin-top:6px}
+.end .reward{display:flex;align-items:center;gap:14px;margin:14px auto 0;padding:8px 18px 8px 8px;background:#0a1426cc;border:1px solid var(--yellow);text-align:left;animation:pushIn .5s .6s both}
+.end .reward img{width:42px;border-radius:3px}
+.end .reward b{display:block;font:italic 900 18px var(--display);color:var(--yellow)}
+.end .reward small{color:#c3cde0}
+.end .reward:hover{background:var(--white);color:var(--ink)}.end .reward:hover b{color:var(--ink)}
+
+/* Opening sequence. */
+.packOpen{position:fixed;inset:0;z-index:110;display:grid;place-items:center;--tint:#ffffff}
+.packOpen.r3{--tint:#3ba7ff}.packOpen.r4{--tint:#ffc21a}
+.poShade{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#0b1a33ee,#02050bfa 70%);animation:dlgIn .4s}
+.packOpen.out{animation:dlgOut .3s forwards}
+.packOpen{perspective:1100px}
+.poPack{position:relative;width:min(300px,34vh);aspect-ratio:640/1138;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .15s ease-out;animation:poIn .7s cubic-bezier(.2,.9,.3,1) both;touch-action:none;user-select:none}
+@keyframes poIn{from{opacity:0;translate:0 60px;scale:.8}}
+.poBody,.poTop{position:absolute;inset:0;border-radius:6px}
+.poBody{box-shadow:0 40px 90px #000}
+.poTop{transform-origin:0 13.5%;will-change:transform,clip-path;filter:drop-shadow(0 -4px 6px #0008)}
+.poBody img,.poTop img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block;pointer-events:none;-webkit-user-drag:none}
+.poGlare{position:absolute;inset:0;border-radius:6px;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#ffffff66,transparent 45%);mix-blend-mode:overlay}
+/* Light escaping through the cut, tinted by the best card inside. */
+.poLeak{transform:translateZ(2px);position:absolute;left:0;top:calc(13.5% - 3px);height:6px;width:0;border-radius:3px;pointer-events:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 60%,#fff),#fff);box-shadow:0 0 18px 6px color-mix(in srgb,var(--tint) 70%,transparent),0 -10px 40px 10px color-mix(in srgb,var(--tint) 45%,transparent)}
+.packOpen.r5 .poLeak{background:linear-gradient(90deg,#ff5f6d,#ffc21a,#7dff8a,#3ba7ff,#c77dff);box-shadow:0 0 22px 8px #ff7ad988,0 -12px 50px 14px #3ba7ff66}
+.poRays{position:absolute;left:0;right:0;top:13.5%;height:100%;transform:translateZ(3px);pointer-events:none}
+.poRays i{position:absolute;left:calc(var(--x)*1%);bottom:100%;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);
+  transform-origin:50% 100%;rotate:var(--a);border-radius:50% 50% 0 0;mix-blend-mode:screen;filter:blur(2.2px);
+  background:linear-gradient(to top,#fff 0%,color-mix(in srgb,var(--tint) 75%,#fff) 15%,color-mix(in srgb,var(--tint) 35%,transparent) 50%,transparent 92%);
+  opacity:clamp(0,calc((var(--tear,0)*100 - var(--x))/3),1);
+  animation:rayFlick var(--d) var(--dl) ease-in-out infinite alternate}
+.packOpen.r5 .poRays i{background:linear-gradient(to top,#fff 0%,color-mix(in srgb,var(--c) 80%,#fff) 18%,color-mix(in srgb,var(--c) 50%,transparent) 55%,transparent)}
+.packOpen.r0 .poRays i{filter:blur(1.6px) brightness(.85)}
+@keyframes rayFlick{from{scale:.75 .45}to{scale:1.1 1.08}}
+.torn .poRays i{animation:rayBurst .75s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes rayBurst{0%{scale:1 1;opacity:1}35%{scale:1.6 2.2;opacity:1}100%{scale:2 2.8;opacity:0}}
+/* Dashed guide along the tear line with a travelling glint, and the draggable arrow. */
+.poGuide{transform:translateZ(3px);position:absolute;left:0;right:0;top:13.5%;height:0;border-top:2px dashed #ffffffb0;pointer-events:none;opacity:calc(1 - var(--tear,0)*1.4);filter:drop-shadow(0 0 4px #000)}
+.poGuide i{position:absolute;top:-4px;left:0;width:22%;height:6px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:guideRun 1.6s ease-in-out infinite}
+@keyframes guideRun{from{left:0;opacity:0}20%{opacity:1}to{left:78%;opacity:0}}
+.poHandle{position:absolute;top:13.5%;left:0;z-index:5;transform:translateZ(6px);display:grid;place-items:center;width:46px;height:46px;margin:-23px 0 0 -23px;padding:0;border-radius:50%;cursor:grab;touch-action:none;
+  background:var(--yellow);color:var(--ink);font:900 20px var(--display);box-shadow:0 0 0 4px #ffc21a55,0 6px 18px #000a;animation:handlePulse 1.4s ease-in-out infinite}
+.poHandle span{translate:1px 0;animation:handleNudge 1.4s ease-in-out infinite}
+.tearing .poHandle{cursor:grabbing;animation:none;scale:1.12;box-shadow:0 0 0 6px #ffc21a77,0 0 30px #ffc21a}
+@keyframes handlePulse{50%{box-shadow:0 0 0 10px #ffc21a22,0 6px 18px #000a}}
+@keyframes handleNudge{50%{translate:6px 0}}
+.poAura{position:absolute;inset:-32%;border-radius:40%;background:radial-gradient(ellipse,color-mix(in srgb,var(--tint) 55%,transparent),transparent 65%);filter:blur(26px);animation:auraPulse 1.6s ease-in-out infinite;opacity:.8}
+.packOpen.r0 .poAura{opacity:.25}
+.packOpen.r5 .poAura{background:conic-gradient(from 0deg,#ff5f6d,#ffc21a,#7dff8a,#3ba7ff,#c77dff,#ff5f6d);border-radius:50%;opacity:.6;animation:auraPulse 1.6s ease-in-out infinite,spin 4s linear infinite}
+.tearing .poAura{animation:none;opacity:calc(.5 + var(--tear,0)*.5);scale:calc(1 + var(--tear,0)*.25)}
+@keyframes auraPulse{50%{scale:1.08;opacity:.85}}
+.poHint{position:absolute;left:-40%;right:-40%;bottom:-54px;text-align:center;font:italic 800 15px var(--display);letter-spacing:.12em;color:#dfe6f3;transition:opacity .3s}
+.tearing .poHint{opacity:0}
+.torn .poHandle,.torn .poGuide,.torn .poHint{display:none}
+.torn .poTop{animation:topOff .75s cubic-bezier(.4,0,.6,1) forwards}
+.torn .poLeak{animation:leakFlash .6s forwards}
+.torn .poBody{animation:bodyDrop .7s .35s cubic-bezier(.5,0,.8,.4) forwards}
+.torn .poAura{animation:auraBurst .7s forwards}
+@keyframes topOff{to{transform:translateZ(1px) translate(160px,-320px) rotate(42deg);opacity:0}}
+@keyframes leakFlash{40%{height:40px;top:calc(13.5% - 20px);opacity:1;filter:blur(6px)}to{opacity:0}}
+@keyframes bodyDrop{to{transform:translateY(70vh) rotate(-6deg);opacity:0}}
+@keyframes auraBurst{35%{scale:1.6;opacity:.9}to{scale:2;opacity:0}}
+.packOpen.r3 .poBody,.packOpen.r4 .poBody{box-shadow:0 0 70px color-mix(in srgb,var(--tint) 70%,transparent),0 40px 90px #000}
+.packOpen.r5 .poBody{box-shadow:0 0 80px #ff7ad9aa,0 0 140px #3ba7ff77,0 40px 90px #000}
+.poCards{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,min(150px,13vw));grid-auto-rows:auto;justify-content:center;align-content:center;gap:2.4vh 1.6vw;pointer-events:none;padding-bottom:8vh}
+.dealt .poCards{pointer-events:auto}
+.pc{position:relative;padding:0;background:none;aspect-ratio:63/88;perspective:900px;opacity:0;translate:0 0;transform:scale(.3);transition:none}
+.dealt .pc{animation:pcDeal .55s calc(var(--i)*.06s) cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes pcDeal{from{opacity:0;transform:translateY(30vh) scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.pcIn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.pc.up .pcIn{transform:rotateY(180deg)}
+.pcBack,.pcFront{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 14px 30px #000b}
+.pcBack{background-size:cover;background-position:center}
+.pcFront{transform:rotateY(180deg)}
+.pcFront img{width:100%;height:100%;object-fit:cover;display:block}
+.pc:not(.up):hover .pcIn{transform:translateY(-6px) rotateY(8deg)}
+.pc.r3:not(.up) .pcBack{box-shadow:0 0 22px #3ba7ffaa,0 14px 30px #000b}
+.pc.r4:not(.up) .pcBack{box-shadow:0 0 26px #ffc21acc,0 14px 30px #000b}
+.pc.r5:not(.up) .pcBack{box-shadow:0 0 30px #ff7ad9cc,0 0 60px #3ba7ff66,0 14px 30px #000b}
+.pc.up.r3 .pcFront{box-shadow:0 0 0 2px #3ba7ff,0 0 30px #3ba7ff88}
+.pc.up.r4 .pcFront{box-shadow:0 0 0 2px var(--yellow),0 0 40px #ffc21aaa}
+.pc.up.r5 .pcFront{box-shadow:0 0 0 2px #ff7ad9,0 0 50px #ff7ad9aa,0 0 90px #3ba7ff66}
+.pc.up.r4,.pc.up.r5{z-index:2}
+.pc.up.r4 .pcIn,.pc.up.r5 .pcIn{animation:pcPop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pcPop{40%{scale:1.18}}
+.pc em{opacity:0;transition:opacity .3s .3s;z-index:3}
+.pc.up em{opacity:1}
+.poBar{position:absolute;bottom:5vh;left:0;right:0;display:flex;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .4s .5s}
+.dealt .poBar{opacity:1;pointer-events:auto}
+.poBar button{padding:12px 26px;background:#ffffff14;border:1px solid var(--edge);font:italic 900 15px var(--display);letter-spacing:.08em}
+.poBar .poDone{background:var(--yellow);color:var(--ink)}
+.poBar .poDone:disabled{background:#ffffff14;color:var(--muted)}
+.poBar button:not(:disabled):hover{background:var(--white);color:var(--ink)}
+.packStack{width:min(250px,19vw)}
+.packShow .launchBtn span{font-size:clamp(28px,2.5vw,44px);white-space:nowrap}
+.poHandle:hover,.poHandle:active{background:var(--yellow);transform:translateZ(6px)}
+
+/* Codex ownership and crafting. */
+.codexView .tile.unowned img{filter:grayscale(1) brightness(.38) contrast(.9)}
+.codexView .tile.unowned:hover img{filter:grayscale(.6) brightness(.6)}
+.tile .ownTag{position:absolute;right:6px;bottom:6px;padding:1px 7px;font:italic 900 11px var(--display);background:#0a1426e6;border:1px solid #ffffff33;color:#dfe6f3;pointer-events:none}
+.tile.unowned .ownTag{color:#8592a8}
+.craft{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px;padding:10px 12px;background:#0a1426cc;border:1px solid var(--edge)}
+.craft span{flex:1 1 100%;font-size:13px;color:#c3cde0}
+.craft b{color:var(--white)}
+.craft button{padding:8px 14px;font:italic 800 13px var(--display);background:#ffffff14;border:1px solid var(--edge)}
+.craft [data-do=craft]:not(:disabled){background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.craft button:not(:disabled):hover{background:var(--white);color:var(--ink)}
+.shardTotal{display:block;font:italic 900 34px var(--display);color:#9fe3ff}
+.dustTable{width:100%;margin-top:10px;border-collapse:collapse;font-size:12px;text-align:center}
+.dustTable th{font-weight:600;color:var(--muted);padding:3px}
+.dustTable td{padding:4px;border-top:1px solid #ffffff14}
+.dustTable td:first-child{text-align:left;color:var(--muted)}
+
+/* Craft / break-down effects inside the card window. */
+#modal .craftCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#modal .craftOverlay{position:absolute;pointer-events:none;z-index:4}
+.craftOverlay svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.craftOverlay path{fill:none;stroke:#e9fbff;stroke-width:.9;stroke-linecap:round;filter:drop-shadow(0 0 2px #7fe0ff) drop-shadow(0 0 5px #3ba7ff);
+  stroke-dasharray:120;stroke-dashoffset:120;animation:crackDraw .45s calc(var(--k)*.035s) cubic-bezier(.3,0,.2,1) forwards}
+@keyframes crackDraw{to{stroke-dashoffset:0}}
+.craftFlash{position:absolute;inset:-20%;border-radius:20%;opacity:0;background:radial-gradient(ellipse,#ffffffee,#9fe3ff66 35%,transparent 70%)}
+.craftOverlay.craft .craftFlash{background:radial-gradient(ellipse,#fffbe8ee,#ffc21a77 35%,transparent 70%)}
+.craftOverlay.burst .craftFlash{animation:craftFlash .55s ease-out}
+.craftOverlay.burst svg{animation:fadeOut .25s forwards}
+@keyframes craftFlash{30%{opacity:1}to{opacity:0;scale:1.25}}
+@keyframes fadeOut{to{opacity:0}}
+.craftGain{position:absolute;left:50%;top:40%;translate:-50% 0;font:italic 900 30px var(--display);color:#bff2ff;text-shadow:0 0 14px #3ba7ff;opacity:0}
+.craftOverlay.burst .craftGain{animation:gainRise .9s ease-out forwards}
+@keyframes gainRise{15%{opacity:1}to{opacity:0;translate:-50% -70px}}
+.detail img.card.cracking{animation:crackGlow .5s ease-in forwards}
+@keyframes crackGlow{to{filter:brightness(1.35) drop-shadow(0 0 18px #7fe0ff) drop-shadow(0 0 40px #3ba7ff)}}
+.detail img.card.shattered{animation:shatterOut .45s ease-out forwards}
+@keyframes shatterOut{from{filter:brightness(2) drop-shadow(0 0 30px #9fe3ff)}to{opacity:0;scale:1.08;filter:brightness(3) blur(8px)}}
+.detail img.card.forming{animation:formDark .7s ease-in forwards}
+@keyframes formDark{from{filter:grayscale(1) brightness(.15) blur(2px)}to{filter:grayscale(.6) brightness(.6) drop-shadow(0 0 22px #ffc21a)}}
+.detail img.card.formed{animation:formPop .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes formPop{from{filter:brightness(2.4) drop-shadow(0 0 40px #ffc21a);scale:.96}to{filter:none;scale:1}}

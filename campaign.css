@@ -1,0 +1,176 @@
+/* Game modes, campaign map, mission briefing and pre-battle dialogue. */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 0 4px}
+.modeTile{position:relative;display:flex;align-items:flex-end;height:clamp(220px,38vh,340px);padding:0;overflow:hidden;background:#0c1527;text-align:left;border:1px solid var(--edge)}
+.modeTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(.7) brightness(.7);transition:scale .5s,filter .3s}
+.modeTile:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#08101ef2 10%,#08101e55 60%,transparent)}
+.modeTile span{position:relative;z-index:2;display:block;padding:22px 24px}
+.modeTile em{display:inline-block;margin-bottom:8px;padding:2px 10px;font:italic 900 11px var(--display);letter-spacing:.16em;background:var(--yellow);color:var(--ink)}
+.skirmishTile em{background:#ffffff26;color:var(--white)}
+.modeTile strong{display:block;font:italic 900 clamp(30px,3vw,46px)/1.05 var(--display)}
+.modeTile small{display:block;margin-top:6px;color:#c3cde0;font-size:13px}
+.modeTile:hover img{scale:1.07;filter:saturate(1.05) brightness(.85)}
+.modeTile:hover{border-color:var(--white);background:#0c1527}
+.modeTile:after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,transparent 35%,#ffffff55,transparent 65%);translate:-110%;pointer-events:none}
+.modeTile:hover:after{animation:flash .6s}
+
+.campaignView,.briefing{padding-bottom:6vh}
+.campHead{padding:4vh 5vw 0;animation:pushIn .5s both}
+.campHead h1{font:italic 900 clamp(38px,6vh,64px)/1.1 var(--display)}
+.campHead .eyebrow b{padding:1px 8px;margin-left:4px;background:var(--yellow);color:var(--ink)}
+.campHead p{color:var(--muted);margin-top:4px}
+.campList{display:grid;grid-template-columns:repeat(2,minmax(0,560px));gap:24px;padding:3vh 5vw}
+.campCard{position:relative;display:flex;flex-direction:column;min-height:52vh;overflow:hidden;background:#0c1527;border:1px solid var(--edge);border-top:4px solid #3ba7ff;animation:cineSlide .6s var(--d) cubic-bezier(.2,.9,.3,1) both}
+.campCard.axis{border-top-color:var(--red)}
+.campCard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.55) brightness(.55);transition:scale 1.2s}
+.campCard:hover>img{scale:1.05}
+.campCard:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#07101df5 35%,#07101d66 75%,#07101d22)}
+.campBody{position:relative;z-index:2;margin-top:auto;padding:26px}
+.campBody>small{font:italic 700 12px var(--display);letter-spacing:.18em;color:var(--yellow)}
+.campBody h2{font:italic 900 clamp(32px,3.2vw,50px)/1.1 var(--display);margin:4px 0 16px}
+.missionRow{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;background:#ffffff10;border-left:4px solid var(--yellow)}
+.missionRow em{font:italic 800 12px var(--display);letter-spacing:.14em;color:var(--yellow)}
+.missionRow b{font:italic 900 20px var(--display)}
+.missionRow span{color:var(--muted);font-size:13px}
+.missionRow i{font-style:normal;font-size:22px;color:var(--yellow)}
+.missionRow i.cleared{font:italic 800 12px var(--display);padding:3px 8px;background:#2ecc71;color:#06210f}
+.missionRow:hover{background:var(--white);color:var(--ink)}.missionRow:hover span{color:#53627d}
+.locked{margin-top:10px;color:#ffffff59;font-size:12px;letter-spacing:.08em}
+.backLink{position:relative;margin:0 5vw;padding:10px 18px;background:#ffffff10;border:1px solid var(--edge);font:italic 800 14px var(--display)}
+.backLink:hover{background:var(--white);color:var(--ink)}
+
+.briefing{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);grid-template-rows:auto 1fr auto;column-gap:4vw}
+.briefing .topbar{grid-column:1/-1}
+.briefArt{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.45) brightness(.32) blur(2px);scale:1.05;animation:briefPan 30s ease-in-out infinite alternate}
+@keyframes briefPan{to{scale:1.15;translate:-2% -1%}}
+.briefing:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060d1af2 30%,#060d1a99 70%,#060d1acc)}
+.briefText{padding:5vh 0 0 5vw;max-width:760px;animation:pushIn .6s .1s both}
+.briefText h1{font:italic 900 clamp(46px,8vh,92px)/1 var(--display);letter-spacing:-.01em;margin-top:6px;text-shadow:0 6px 30px #000}
+.briefText .date{display:inline-block;margin-top:12px;padding:3px 12px;background:var(--yellow);color:var(--ink);font:italic 900 14px var(--display);letter-spacing:.1em}
+.briefing.axis .briefText .date{background:var(--red);color:var(--white)}
+.missionBrief{margin-top:20px;font-size:clamp(16px,1.25vw,19px);line-height:1.9;color:#dbe3f2;max-width:640px;border-left:3px solid #ffffff33;padding-left:18px}
+.rule,.enemy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:16px;padding:12px 16px;background:#0a1426cc;border:1px solid var(--edge);max-width:640px}
+.rule b,.enemy b{font:italic 900 13px var(--display);letter-spacing:.14em;color:var(--yellow)}
+.rule span{color:#dbe3f2;font-size:14px}
+.enemy span{font-size:14px;color:#dbe3f2}.enemy span:nth-of-type(2){color:var(--muted)}
+.enemy button{margin-left:auto;padding:7px 14px;background:#ffffff14;font-size:13px}
+.enemy button:hover{background:var(--white);color:var(--ink)}
+.briefDecks{padding:5vh 5vw 0 0;display:flex;flex-direction:column;gap:10px;animation:cineSlide .6s .2s both}
+.briefDecks h3{font:italic 900 18px var(--display);letter-spacing:.08em}
+.deckPick{display:grid;gap:6px;max-height:42vh;overflow:auto;padding-right:4px}
+.pickRow{display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:left;background:#0c1527e6;border:1px solid var(--edge);border-left:4px solid #ffffff22}
+.pickRow .mark{width:34px;height:34px;flex:none}
+.pickRow b{display:block;font:italic 800 16px var(--display)}
+.pickRow small{display:block;margin-top:2px;font-size:12px;color:#7fe0a5}
+.pickRow.on{border-left-color:var(--yellow);background:#1d2d4d}
+.pickRow.bad{opacity:.55;cursor:not-allowed}
+.pickRow.bad small{color:#ff9aa3}
+.pickRow:not(.bad):hover{background:var(--white);color:var(--ink)}.pickRow:not(.bad):hover small{color:#1d7a43}
+.hintLine{color:var(--muted);font-size:13px;line-height:1.6}
+.suggest{padding:12px 16px;background:#ffffff12;border:1px dashed #ffffff55;font:italic 800 14px var(--display);text-align:left}
+.suggest:hover{background:var(--white);color:var(--ink)}
+.briefDecks .launchBtn{margin-top:auto;height:clamp(80px,13vh,130px)}
+.briefDecks .launchBtn span{font:italic 900 clamp(38px,4vw,66px)/1 var(--display)}
+.briefing .backLink{grid-column:1/-1;justify-self:start;margin-top:3vh}
+
+.dialogue{position:fixed;inset:0;z-index:120;cursor:pointer;animation:dlgIn .4s ease-out}
+.dialogue.out{animation:dlgOut .35s ease-in forwards}
+.dlgShade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#0a1428aa,#02050bf2 75%);backdrop-filter:blur(3px)}
+.dialogue:before,.dialogue:after{content:'';position:absolute;left:0;right:0;height:9vh;background:#000;z-index:1}
+.dialogue:before{top:0}.dialogue:after{bottom:0}
+.dlgSkip{position:absolute;right:4vw;top:calc(9vh + 16px);z-index:2;padding:8px 16px;background:#ffffff14;border:1px solid var(--edge);font:italic 800 13px var(--display);letter-spacing:.1em}
+.dlgSkip:hover{background:var(--white);color:var(--ink)}
+.dlgBox{position:absolute;left:50%;bottom:calc(9vh + 5vh);z-index:2;translate:-50% 0;width:min(1000px,86vw);min-height:150px;padding:26px 34px 30px;background:linear-gradient(160deg,#16264acc,#0a1428ee);border:1px solid #ffffff2a;border-top:3px solid var(--yellow);box-shadow:0 30px 80px #000c}
+.dlgWho{position:absolute;top:-16px;left:26px;padding:5px 16px;background:var(--yellow);color:var(--ink);font:italic 900 15px var(--display);letter-spacing:.1em;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.dlgWho:empty{display:none}
+.dlgText{font-size:clamp(17px,1.35vw,21px);line-height:1.85;color:#eef2f9;min-height:3.7em;white-space:pre-wrap}
+.dlgBox.narration{background:transparent;border:0;box-shadow:none;text-align:center}
+.dlgBox.narration .dlgText{font-style:italic;color:#d9e0ec;text-shadow:0 2px 12px #000}
+.dlgNext{position:absolute;right:22px;bottom:12px;font-style:normal;font-size:12px;color:var(--yellow);opacity:0}
+.dlgBox.done .dlgNext{opacity:1;animation:nudgeDown 1s ease-in-out infinite}
+@keyframes nudgeDown{50%{translate:0 4px}}
+@keyframes dlgIn{from{opacity:0}}
+@keyframes dlgOut{to{opacity:0}}
+@media (max-width:1000px){.campList{grid-template-columns:1fr}.briefing{grid-template-columns:1fr}.briefDecks{padding:3vh 5vw 0}}
+/* Campaign key art: brighter than the card-art fallbacks, framed on the subject. */
+.campCard>img{filter:saturate(.95) brightness(.78);object-position:50% 30%}
+.campCard.axis>img{object-position:30% 35%}
+.campCard:hover>img{filter:saturate(1.05) brightness(.9)}
+.campaignTile img{object-position:50% 30%}
+.briefArt{object-position:50% 35%;filter:saturate(.6) brightness(.35) blur(2px)}
+.campCard:before{background:linear-gradient(0deg,#07101df2 0 24%,#07101d99 48%,#07101d22 72%,transparent)}
+.campCard>img{filter:saturate(1) brightness(.88)}
+.modeTile img{filter:saturate(.95) brightness(.85)}
+.campaignTile img{object-position:45% 45%}
+.skirmishTile img{object-position:55% 40%}
+.modeTile:hover img{filter:saturate(1.1) brightness(1)}
+/* ---------- Operations: briefing intel, difficulty, in-battle panel and event banner ---------- */
+.enemy.intel p{flex-basis:100%;margin:2px 0 0;font-size:13px;line-height:1.6;color:#c9d6ea}
+.threat{display:inline-flex;align-items:center;gap:3px;margin-left:auto}
+.threat small{margin-right:6px;font:italic 700 11px var(--display);letter-spacing:.08em;color:#8fa3c0}
+.threat i{width:14px;height:8px;background:#ff5a4f;transform:skewX(-20deg)}
+.threat i.off{background:#ffffff1a}
+.threat em{margin-left:6px;font:italic 800 12px var(--display);color:#ffb0a8}
+.threat.t1 i:not(.off),.threat.t2 i:not(.off){background:#ffb347}.threat.t1 em,.threat.t2 em{color:#ffd59a}
+.ops{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:16px;padding:12px 16px;background:#0a1426cc;border:1px solid var(--edge);max-width:640px}
+.ops>b{font:italic 800 13px var(--display);letter-spacing:.12em;color:var(--yellow)}
+.tierPick{display:flex;gap:4px}
+.tierPick button{padding:5px 14px;font:italic 800 12px var(--display);background:#ffffff0d;border:1px solid #ffffff1f;color:#c9d6ea;transform:skewX(-10deg)}
+.tierPick button.on{background:var(--yellow);border-color:var(--yellow);color:#0b1220}
+.opsNote{flex-basis:100%;font-size:11.5px;color:#8fa3c0}
+.opsHud{display:grid;gap:4px;padding:8px 10px;background:#0a1426d9;border:1px solid #ffffff14}
+.opsHud b{font:italic 800 10.5px var(--display);letter-spacing:.16em;color:var(--yellow)}
+.opsHud p{margin:0;padding:3px 0 3px 8px;border-left:3px solid #4fd18b;display:grid;gap:1px;animation:opsHudIn .5s ease-out both}
+.opsHud p.bad{border-left-color:#ff5a4f}
+.opsHud em{font-style:normal;font-weight:700;font-size:12px;color:#9ff0c2}.opsHud p.bad em{color:#ffb0a8}
+.opsHud span{font-size:11px;line-height:1.35;color:#b9c6dc}
+@keyframes opsHudIn{from{opacity:0;transform:translateX(-8px)}}
+.opBanner{position:absolute;inset:0;z-index:25;display:grid;place-items:center;pointer-events:none}
+.opBanner div{min-width:min(560px,80vw);padding:18px 34px 20px;text-align:center;background:linear-gradient(90deg,#060d1a00,#060d1af2 14% 86%,#060d1a00);
+  border-top:2px solid #4fd18b;border-bottom:2px solid #4fd18b;animation:opIn var(--opDur,3s) cubic-bezier(.2,.9,.3,1) both}
+.opBanner.bad div{border-color:#ff5a4f}
+.opBanner small{display:block;font:italic 800 12px var(--display);letter-spacing:.3em;color:#4fd18b}
+.opBanner.bad small{color:#ff5a4f}
+.opBanner strong{display:block;margin:4px 0 6px;font:italic 900 clamp(30px,6vh,56px)/1.05 var(--display);color:#fff;text-shadow:0 6px 30px #000}
+.opBanner p{margin:0;font-size:15px;color:#d8e2f2}
+.opBanner p.opTip{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:6px 14px;font-size:14px;font-weight:700;color:#0b1220;background:#4fd18b}
+.opBanner.bad p.opTip{background:#ff8a7f}
+.opBanner p.opTip i{font-style:normal;font-size:10px}
+@keyframes opIn{0%{opacity:0;transform:scaleY(.2)}12%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+
+/* Hold objective: briefing line, battle panel progress and the end-screen line */
+.rule.goal b{color:#ff8a7f}
+.opsHud p.goal{border-left-color:var(--yellow)}
+.opsHud p.goal em{font:italic 900 15px var(--display);letter-spacing:.04em;color:var(--yellow)}
+.end .outcome{margin:14px 0 16px;font-size:15px;color:#d8e2f2;text-shadow:0 2px 12px #000}
+/* ---------- Online play: mode tile, lobby, waiting room, in-battle status ---------- */
+.modeTile.onlineTile{grid-column:1/-1;height:clamp(96px,14vh,130px);background:linear-gradient(110deg,#0c1527 0%,#13264a 55%,#1d3f7a 100%)}
+.modeTile.onlineTile:before{background:repeating-linear-gradient(135deg,#ffffff06 0 14px,transparent 14px 28px)}
+.modeTile.onlineTile strong{font-size:clamp(24px,2.4vw,34px)}
+.onlineLobby .onlinePanel{position:relative;z-index:2;max-width:620px;margin:clamp(20px,6vh,70px) 0 0 clamp(24px,6vw,96px);display:grid;gap:14px}
+.onlinePanel h1{margin:0;font:italic 900 clamp(44px,6vw,80px)/1 var(--display)}
+.onlinePanel .lead{margin:0;color:#c9d6ea;line-height:1.6}
+.onlinePanel label{display:grid;gap:6px}
+.onlinePanel label small,.onlineDeck small{font:italic 700 11px var(--display);letter-spacing:.12em;color:var(--yellow)}
+.onlinePanel input{padding:11px 14px;font-size:16px;color:#fff;background:#0a1426;border:1px solid #ffffff2a;outline:none}
+.onlinePanel input:focus{border-color:var(--yellow)}
+.onlineDeck{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 14px;padding:10px 14px;background:#0a1426cc;border-left:4px solid #4fd18b}
+.onlineDeck small{grid-column:1/-1}.onlineDeck strong{font-size:17px}.onlineDeck span{color:#9ff0c2;font-size:13px}
+.onlineDeck.bad{border-left-color:#ff5a4f}.onlineDeck.bad span{color:#ffb0a8}
+.onlineActions{display:grid;gap:10px}
+.onlineActions .primary,.onlineActions .resume{padding:14px;font:italic 900 20px var(--display)}
+.onlineActions .resume{background:#4fd18b;color:#0b1220}
+.joinRow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.joinRow input{font:700 20px/1 ui-monospace,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.onlineMsg{margin:0;padding:9px 12px;font-weight:700;color:#fff;background:#c23b33}
+.onlinePanel .note{margin:0;font-size:12px;color:#8fa3c0}
+.waitRoom p{color:#c9d6ea}
+.roomCode{margin:8px 0 4px;font:900 clamp(44px,7vw,72px)/1 ui-monospace,Consolas,monospace;letter-spacing:.24em;text-align:center;color:var(--yellow)}
+.waitRoom .waiting{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0}
+.waitRoom .waiting i{width:10px;height:10px;border-radius:50%;background:#4fd18b;animation:waitPulse 1.2s ease-in-out infinite}
+@keyframes waitPulse{50%{opacity:.25;transform:scale(.6)}}
+.onlineStatus{position:fixed;top:64px;left:50%;translate:-50% 0;z-index:40;padding:8px 18px;font-weight:700;font-size:13px;color:#0b1220;background:#ffb347;box-shadow:0 6px 20px #0008}
+
+/* Online shelved: the tile stays visible but greyed, and clicking only shows a hint */
+.modeTile.onlineTile.soon{filter:grayscale(1);opacity:.6}
+.modeTile.onlineTile.soon em{background:#8fa3c0}
+.modeTile.onlineTile.soon:hover{border-color:var(--edge);opacity:.75}

@@ -1,0 +1,162 @@
+/* Cinematic layer: ambience overlays, parallax, title sequence, card tilt, stings. Loaded after style.css and lobby.css. */
+.cinemaCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:90;pointer-events:none}
+.cinemaVeil{position:fixed;inset:0;z-index:89;pointer-events:none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%,transparent 55%,#02050bcc 100%),
+    repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px)}
+.cinemaVeil:before{content:'';position:absolute;inset:-50%;opacity:.07;mix-blend-mode:overlay;animation:grain .9s steps(5) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cinemaVeil:after{content:'';position:absolute;inset:-30% -10%;opacity:.5;mix-blend-mode:screen;animation:rays 18s ease-in-out infinite alternate;
+  background:
+    linear-gradient(105deg,transparent 30%,#6fa8ff0d 38%,transparent 44%),
+    linear-gradient(105deg,transparent 52%,#ffc21a0a 57%,transparent 63%),
+    linear-gradient(105deg,transparent 70%,#6fa8ff08 74%,transparent 79%)}
+@keyframes grain{0%{translate:0 0}20%{translate:-8% 5%}40%{translate:6% -7%}60%{translate:-4% -3%}80%{translate:7% 6%}100%{translate:0 0}}
+@keyframes rays{from{translate:-6% 0}to{translate:6% 0}}
+
+/* Pointer parallax. Uses the independent translate property so existing transforms keep working. */
+.lobby .watermark{translate:calc(var(--px,0)*-26px) calc(-50% + var(--py,0)*-14px)}
+.lobby .smoke{translate:calc(var(--px,0)*-40px) calc(var(--py,0)*-22px)}
+.home .faction{translate:calc(var(--px,0)*8px) calc(var(--py,0)*5px)}
+.home .launch{translate:calc(var(--px,0)*5px) calc(var(--py,0)*3px)}
+.home .showcase .crest{translate:calc(var(--px,0)*-18px) calc(var(--py,0)*-10px)}
+.home .showcase .fan{translate:calc(var(--px,0)*14px) calc(var(--py,0)*8px)}
+.battle:before{translate:calc(var(--px,0)*-12px) calc(var(--py,0)*-8px)}
+.battle .mat{box-shadow:0 0 120px #3b7bff22,0 40px 120px #000c}
+
+/* Language switch. */
+.langSwitch{display:flex;align-self:center;margin-left:auto;margin-right:14px;padding:3px;background:#0a142699;border:1px solid var(--edge);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.langSwitch button{min-width:52px;padding:7px 12px;background:none;border:0;color:var(--muted);font:italic 800 13px var(--display);letter-spacing:.08em;transition:background .2s,color .2s}
+.langSwitch button.on{background:var(--white);color:var(--ink)}
+.langSwitch button:not(.on):hover{background:#ffffff18;color:var(--white)}
+.notice .langSwitch{position:absolute;right:4vw;top:4vh;z-index:3}
+.topbar .langSwitch{animation:pushIn .5s .1s both}
+
+/* Title sequence: letterbox bars close in, the wordmark is struck by light, then the menu assembles. */
+.letterbox{position:fixed;inset:0;z-index:95;pointer-events:none;display:grid;place-items:center}
+.letterbox i{position:absolute;left:0;right:0;height:50vh;background:#02050b;animation:barsOpen 1.5s .55s cubic-bezier(.7,0,.2,1) forwards}
+.letterbox i:first-child{top:0}.letterbox i:nth-child(2){bottom:0;animation-name:barsOpenDown}
+.letterbox b{position:relative;z-index:1;font:italic 900 clamp(48px,9vw,150px)/1 var(--display);letter-spacing:-.02em;color:transparent;
+  background:linear-gradient(100deg,#ffffff22 30%,#fff 48%,#ffc21a 52%,#ffffff22 70%) 0 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;
+  animation:titleSweep 1.3s cubic-bezier(.3,0,.2,1) both,titleOut .5s 1.25s ease-in forwards}
+@keyframes barsOpen{to{translate:0 -100%}}
+@keyframes barsOpenDown{to{translate:0 100%}}
+@keyframes titleSweep{from{background-position:100% 0;letter-spacing:.2em;opacity:0}30%{opacity:1}to{background-position:0 0;letter-spacing:-.02em}}
+@keyframes titleOut{to{opacity:0;scale:1.15;filter:blur(8px)}}
+.home.intro .topbar{animation:cineDrop .7s 1.35s cubic-bezier(.2,.9,.3,1) both}
+.home.intro .faction{animation:cineWipe .8s 1.5s cubic-bezier(.7,0,.2,1) both}
+.home.intro .launch>*{animation:cineSlide .6s cubic-bezier(.2,.9,.3,1) both}
+.home.intro .launch>:nth-child(1){animation-delay:1.6s}.home.intro .launch>:nth-child(2){animation-delay:1.7s}
+.home.intro .launch>:nth-child(3){animation-delay:1.8s}.home.intro .launch>:nth-child(4){animation-delay:1.9s}
+.home.intro .showcase{animation:cineRise 1.1s 1.45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes cineDrop{from{opacity:0;translate:0 -30px}}
+@keyframes cineWipe{from{clip-path:inset(0 100% 0 0);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes cineSlide{from{opacity:0;translate:-60px 0;filter:blur(6px)}}
+@keyframes cineRise{from{opacity:0;translate:0 60px;scale:.94;filter:blur(10px) brightness(2)}}
+
+/* Main call to action breathes and catches a light streak every few seconds. */
+.home .launchBtn:not(:disabled){box-shadow:inset 0 0 0 1px #ffffff14,0 18px 50px #0008}
+.home .launchBtn:not(:disabled):after{animation:idleSheen 4.5s 2.5s ease-in-out infinite}
+.home .launchBtn:not(:disabled) i{animation:nudge 1.6s ease-in-out infinite}
+.home .launchBtn:hover:after{animation:flash .6s}
+@keyframes idleSheen{0%,78%{translate:-110%}92%,100%{translate:110%}}
+@keyframes nudge{50%{translate:6px 0}}
+button:not(:disabled):active{scale:.97}
+.tabs button{position:relative}
+.tabs button:after{content:'';position:absolute;left:12%;right:12%;bottom:-3px;height:2px;background:var(--yellow);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.tabs button:hover:after,.tabs button.on:after{transform:scaleX(1)}
+
+/* Card tilt with a moving glare; the transform keeps the existing lift and scale. */
+.hand button:after,.tile:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;border-radius:6px;mix-blend-mode:overlay;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#ffffffcc,#ffffff00 45%)}
+.hand button:hover:after,.tile:hover:after{opacity:.9}
+.hand button:hover:not(.selected){transform:translateY(-7vh) scale(1.12) perspective(900px) rotateX(clamp(-8deg,var(--ty,0deg),8deg)) rotateY(clamp(-9deg,var(--tx,0deg),9deg));transition:transform .12s ease-out}
+.tile:hover img{transform:perspective(700px) rotateX(clamp(-8deg,var(--ty,0deg),8deg)) rotateY(clamp(-9deg,var(--tx,0deg),9deg));transition:transform .1s ease-out,box-shadow .2s}
+.hand button{transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+
+/* Turn hand-over sting. */
+.turnSting{position:absolute;inset:0;z-index:26;pointer-events:none;display:grid;place-content:center;justify-items:center;overflow:hidden}
+.turnSting:before{content:'';position:absolute;left:-10%;right:-10%;top:calc(50% - 6vh);height:12vh;background:linear-gradient(90deg,transparent,#060d1ae6 20% 80%,transparent);transform:skewY(-3deg);animation:stingBand 1.4s cubic-bezier(.7,0,.2,1) both}
+.turnSting i{position:absolute;top:50%;left:0;width:40%;height:2px;background:linear-gradient(90deg,transparent,#fff,var(--yellow),transparent);animation:streak .7s cubic-bezier(.6,0,.3,1) both;filter:drop-shadow(0 0 8px var(--yellow))}
+.turnSting strong{position:relative;font:italic 900 clamp(34px,7vh,78px)/1 var(--display);letter-spacing:.04em;color:var(--white);text-shadow:0 0 30px #3ba7ff88;animation:stingText 1.4s cubic-bezier(.2,.9,.3,1) both}
+.turnSting small{position:relative;margin-top:6px;font:italic 800 12px var(--display);letter-spacing:.5em;color:var(--yellow);animation:stingText 1.4s .06s cubic-bezier(.2,.9,.3,1) both}
+@keyframes stingBand{0%{clip-path:inset(0 100% 0 0)}25%,75%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes streak{from{translate:-100% 0}to{translate:260% 0}}
+@keyframes stingText{0%{opacity:0;translate:-80px 0;filter:blur(8px)}22%{opacity:1;translate:0 0;filter:none}78%{opacity:1;translate:12px 0}100%{opacity:0;translate:90px 0;filter:blur(6px)}}
+
+/* Round banner gets a light streak; end screen gets rotating rays. */
+.banner:after{content:'';position:absolute;top:50%;left:0;width:35%;height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:drop-shadow(0 0 10px #fff);animation:streak .9s .15s cubic-bezier(.6,0,.3,1) both}
+.end:before{content:'';position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;translate:-50% -50%;z-index:-1;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,#ffffff10 0 6deg,transparent 6deg 18deg);mask:radial-gradient(circle,#000 0,transparent 55%);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);animation:spin 60s linear infinite}
+.end.win:before{background:repeating-conic-gradient(from 0deg,#ffc21a1c 0 6deg,transparent 6deg 18deg)}
+.end.lose:before{opacity:.25}
+.end h1{filter:drop-shadow(0 0 40px #3ba7ff55)}
+.end.win h1{filter:drop-shadow(0 0 50px #ffc21a66)}
+@keyframes spin{to{rotate:360deg}}
+
+/* Prompt panel slides in like a HUD module. */
+.prompt>h3{animation:hudIn .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes hudIn{from{opacity:0;translate:16px 0;clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+
+html.en .launchBtn span{letter-spacing:-.01em;font-size:clamp(30px,3.3vw,60px);white-space:nowrap}
+html.en .faction h2{letter-spacing:-.01em}
+
+@media (prefers-reduced-motion:reduce){
+  .cinemaCanvas,.letterbox{display:none}
+  .cinemaVeil:before,.cinemaVeil:after,.end:before,.home .launchBtn i,.home .launchBtn:after{animation:none}
+}
+
+/* Draw piles lie on the table plane, so they share its vanishing point. The top card floats at the
+   pile height and the page edges hang down to the felt on the front and inner sides. */
+.table .stockpile{left:calc(108% + 2vw);width:calc(var(--w)*.84);top:auto;scale:none;z-index:auto;transform:rotateZ(-3deg);transform-style:preserve-3d}
+.table .pile1{top:2%}.table .pile0{bottom:16%}
+.table .stockpile:before{content:'';position:absolute;inset:4% -8% 14% -8%;border-radius:12%;background:#000;filter:blur(10px);opacity:.55;transform:translate(6px,8px)}
+.table .layers{translate:none;transform:translateZ(var(--depth,0px));transform-style:preserve-3d;box-shadow:0 0 0 1px #0006}
+.table .layers:after{top:100%;left:0;width:100%;height:var(--depth,0px);border-radius:0;transform-origin:top;transform:rotateX(-90deg);
+  background:repeating-linear-gradient(#d8d2c4 0 1px,#77756b 1px 2px)}
+.table .layers:before{content:'';position:absolute;left:0;top:0;width:var(--depth,0px);height:100%;transform-origin:left;transform:rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#c4beb0 0 1px,#5e5c55 1px 2px)}
+.table .layers.empty:before,.table .layers.empty:after{display:none}
+.table .stockpile b{position:relative;margin-top:8px}
+
+/* Music toggle: speaker with waves when on, a cross when muted. */
+.musicBtn{display:grid;place-items:center;width:40px;height:36px;padding:0;align-self:center;background:#0a142699;border:1px solid var(--edge);color:var(--white)}
+.topbar .musicBtn{margin-left:auto;margin-right:8px;animation:pushIn .5s .08s both}
+.topbar .musicBtn+.langSwitch{margin-left:0}
+.musicBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.musicBtn svg path:first-child{fill:currentColor;stroke:none}
+.musicBtn .mute{display:none}
+.musicBtn.off{color:var(--muted)}
+.musicBtn.off .wave{display:none}.musicBtn.off .mute{display:inline}
+.musicBtn:not(.off) .wave{animation:musicPulse 1.6s ease-in-out infinite}
+.musicBtn:hover{background:var(--white);color:var(--ink)}
+.hudRight .musicBtn{width:36px;height:32px}
+@keyframes musicPulse{50%{opacity:.45}}
+.hudRight .musicBtn{display:grid;padding:0}
+
+/* Main-menu beat pulse, driven by --beat from the audio visualizer (0 when muted or elsewhere). */
+.home .showcase .crest{scale:calc(1 + var(--beat,0) * .05)}
+.home .faction .mark{filter:drop-shadow(0 6px 18px #0009) drop-shadow(0 0 calc(var(--beat,0) * 22px) #ffffffb0)}
+.home .watermark{-webkit-text-stroke-color:rgb(255 255 255 / calc(.06 + var(--beat,0) * .14))}
+.home .launchBtn:not(:disabled){box-shadow:inset 0 0 0 1px #ffffff14,0 18px 50px #0008,0 0 calc(var(--beat,0) * 40px) #ffc21a40}
+.topbar .sfxBtn{margin-left:0;margin-right:8px}
+.sfxBtn .bolt{fill:currentColor;stroke:none}
+.sfxBtn:not(.off) .bolt{animation:none}
+.sfxBtn.off .mute{display:inline}
+.topbar .sfxBtn+.langSwitch{margin-left:0}
+
+/* Tutorial: the instructor's commentary above the rule tip, and a debrief on the end screen. */
+.lessonPanel .coachSay{position:relative;margin:2px 0 0;padding:10px 12px 10px 14px;background:#ffffff0d;border-left:3px solid var(--yellow);animation:hudIn .4s cubic-bezier(.2,.9,.3,1) both}
+.lessonPanel .coachSay b,.lessonPanel .ruleTip b,.end .outro b{display:inline-block;margin-right:8px;padding:1px 7px;font:italic 900 11px var(--display);letter-spacing:.12em;background:var(--yellow);color:var(--ink);vertical-align:1px}
+.lessonPanel .coachSay p{display:inline;margin:0;font-size:14px;line-height:1.7;color:#eef2f9}
+.lessonPanel .ruleTip{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#aab8cf}
+.lessonPanel .ruleTip b{background:#ffffff22;color:var(--white)}
+.end .outro{max-width:620px;margin:0 auto;padding:12px 18px;text-align:left;font-size:15px;line-height:1.75;color:#dfe6f3;background:#0a1426cc;border-left:3px solid var(--yellow)}
+
+/* Light hand-over cue: the turn chip pops, a light edge sweeps the prompt panel, the hand lifts slightly. */
+.tally .turn.turnPing{animation:chipPop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes chipPop{0%{scale:1}35%{scale:1.22;filter:brightness(1.6)}100%{scale:1}}
+.prompt.turnPing:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%) no-repeat;background-size:220% 100%;animation:panelSweep .6s ease-out forwards}
+@keyframes panelSweep{from{background-position:120% 0}to{background-position:-120% 0;opacity:0}}
+.hand.turnPing{animation:handLift .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes handLift{40%{translate:0 -10px}}
